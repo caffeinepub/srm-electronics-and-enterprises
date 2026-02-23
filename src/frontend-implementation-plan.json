@@ -1,0 +1,477 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "SRM Electronics Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-6",
+      "summary": "Create home page with top navigation bar",
+      "acceptanceCriteria": [
+        "Top bar is fixed at the top with proper spacing",
+        "Cart badge shows current number of items in cart",
+        "Logo/text is centered and clearly visible",
+        "Hamburger menu icon triggers navigation drawer"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/TopBar.tsx",
+          "operation": "create",
+          "description": "Create top bar component with hamburger menu (left), 'SRM Electronics' logo/text (center), and cart icon with badge (right). Use useQuery to fetch cart items count from backend getCart() method. Cart badge updates reactively when cart changes."
+        },
+        {
+          "path": "frontend/src/components/NavigationDrawer.tsx",
+          "operation": "create",
+          "description": "Create slide-out navigation drawer triggered by hamburger menu. Include links to all main sections: Home, Categories, Offers, Store Info, Account/Orders. Drawer closes when item selected or backdrop clicked."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire TopBar and NavigationDrawer into main app layout. TopBar should be fixed at top across all routes."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Add full-width search bar with product filtering",
+      "acceptanceCriteria": [
+        "Search bar spans full width with appropriate padding",
+        "Rounded corners and shadow match design specifications",
+        "Search queries filter products in real-time or on submit",
+        "Placeholder text matches exactly as specified"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/SearchBar.tsx",
+          "operation": "create",
+          "description": "Create search bar component with placeholder 'Search for electronics, brands, offers…'. Implement debounced search that calls backend searchProducts() method. Apply rounded corners (rounded-full) and subtle shadow (shadow-md). Search results navigate to filtered product list view."
+        },
+        {
+          "path": "frontend/src/hooks/useSearchProducts.ts",
+          "operation": "create",
+          "description": "Create search hook using useQuery that calls actor.searchProducts(searchTerm). Include debouncing (500ms) to avoid excessive backend calls. Return products array and loading state."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add SearchBar component below TopBar in the layout."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Create banner slider with promotional messages",
+      "acceptanceCriteria": [
+        "Banner slides automatically with smooth transitions",
+        "Dot indicators show current slide and allow manual navigation",
+        "All four banner messages are displayed in rotation",
+        "Banners are touch-swipeable on mobile"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/BannerSlider.tsx",
+          "operation": "create",
+          "description": "Create auto-rotating banner slider component displaying 4 slides: 'Best TV Deals' (frontend/public/assets/generated/banner-tv-deals.dim_800x300.png), 'Smartphones & Accessories' (frontend/public/assets/generated/banner-smartphones.dim_800x300.png), 'Finance options (Finserv) available' (frontend/public/assets/generated/banner-finserv.dim_800x300.png), 'Today's Offers' (frontend/public/assets/generated/banner-offers.dim_800x300.png). Implement dot navigation, auto-advance every 5 seconds, touch-swipe support for mobile. Use useState for current slide index."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Create home page layout component that composes TopBar, SearchBar, BannerSlider, category section, deals section, and benefits section. This serves as the main landing page."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for HomePage at path '/' using @tanstack/react-router."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Create Electronics Categories grid section",
+      "acceptanceCriteria": [
+        "Categories displayed in 2-column grid layout",
+        "Each card has rounded corners matching reference design",
+        "Each category shows appropriate image and label",
+        "Cards are tappable and navigate to category product list",
+        "All 10 categories are displayed"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/CategoryGrid.tsx",
+          "operation": "create",
+          "description": "Create category grid component displaying all 10 categories in 2-column responsive grid. Each card shows category image and label with rounded corners (rounded-lg). Categories: LED TVs (frontend/public/assets/generated/category-led-tv.dim_300x300.png), Refrigerators (frontend/public/assets/generated/category-refrigerator.dim_300x300.png), Washing Machines (frontend/public/assets/generated/category-washing-machine.dim_300x300.png), Mobile Phones (frontend/public/assets/generated/category-mobile.dim_300x300.png), Laptops & Tablets (frontend/public/assets/generated/category-laptop.dim_300x300.png), Kitchen Appliances (frontend/public/assets/generated/category-kitchen.dim_300x300.png), Audio & Home Theater (frontend/public/assets/generated/category-audio.dim_300x300.png), Fans & Coolers (frontend/public/assets/generated/category-fan.dim_300x300.png), Inverters & Batteries (frontend/public/assets/generated/category-inverter.dim_300x300.png), Accessories & Cables (frontend/public/assets/generated/category-accessories.dim_300x300.png). Cards navigate to category product list on click."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Add CategoryGrid component to home page layout after BannerSlider with section heading 'Electronics Categories'."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Create Deals & Combos horizontal scroll section",
+      "acceptanceCriteria": [
+        "Product cards scroll horizontally with smooth touch interaction",
+        "Each card displays product image, name, and fixed price",
+        "'Add' button adds item to cart with quantity 1",
+        "Section shows featured deals and combo offers"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/DealsSection.tsx",
+          "operation": "create",
+          "description": "Create horizontal scrolling deals section displaying featured products from backend getAllProducts(). Filter for deal/featured products or show first 10. Each card shows product image (use product.image.getDirectURL()), name, price formatted as currency, and 'Add' button. Add button calls backend addToCart(productId, 1n). Use horizontal scroll container with overflow-x-auto and flex layout."
+        },
+        {
+          "path": "frontend/src/hooks/useAddToCart.ts",
+          "operation": "create",
+          "description": "Create mutation hook for adding items to cart. Call actor.addToCart(productId, quantity) and invalidate cart queries on success. Show success toast notification when item added."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Add DealsSection component to home page layout after CategoryGrid with section heading 'Deals & Combos'."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Create Why Shop at SRM benefits section",
+      "acceptanceCriteria": [
+        "Section displays all four benefit points with icons",
+        "Icons are visually distinct and relevant to each benefit",
+        "Text is readable and matches exact wording provided",
+        "Layout is clean and evenly spaced"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/BenefitsSection.tsx",
+          "operation": "create",
+          "description": "Create benefits section displaying 4 benefit cards with icons and text: 'Good price, good service' (price tag icon), 'Excellent products' (star icon), 'All Finserv options available' (credit card icon), 'Friendly sales executives' (user icon). Use 2x2 grid on mobile, 4 columns on desktop. Each card has icon above text, centered alignment."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Add BenefitsSection component to home page layout after DealsSection with section heading 'Why Shop at SRM?'."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Create fixed bottom navigation bar",
+      "acceptanceCriteria": [
+        "Navigation bar is fixed at bottom of viewport",
+        "All five navigation items are present with icons and labels",
+        "Active tab is visually highlighted",
+        "Navigation switches between different views/pages",
+        "Cart icon shows badge with item count"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/BottomNav.tsx",
+          "operation": "create",
+          "description": "Create fixed bottom navigation bar with 5 items: Home (home icon), Categories (grid icon), Offers (tag icon), Cart (shopping-cart icon with badge), Account/Orders (user icon). Use useQuery to fetch cart count for badge. Highlight active route using useRouter from @tanstack/react-router. Navigation items link to respective routes. Bottom nav fixed at viewport bottom (fixed bottom-0) with white background and top border."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add BottomNav component to main app layout, positioned after main content area."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Create category product list page with filtering and sorting",
+      "acceptanceCriteria": [
+        "Products displayed in responsive grid layout",
+        "Each card shows all required product information",
+        "EMI/Finserv badge appears only on eligible products",
+        "Filter and sort controls update product display",
+        "'Add to Cart' button adds item with quantity 1",
+        "Clicking product card opens detailed product view"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CategoryPage.tsx",
+          "operation": "create",
+          "description": "Create category product list page that fetches products by category using backend getProductsByCategory(). Display products in responsive grid (2 columns mobile, 3-4 desktop). Each product card shows image (product.image.getDirectURL()), name, specifications, price, EMI badge (if product.emiAvailable), and 'Add to Cart' button. Include filter/sort controls at top (Price, Brand, Popular). Card click navigates to product detail page."
+        },
+        {
+          "path": "frontend/src/hooks/useProductsByCategory.ts",
+          "operation": "create",
+          "description": "Create query hook that calls actor.getProductsByCategory(category). Accept category parameter, return products array and loading state. Enable query only when category is provided."
+        },
+        {
+          "path": "frontend/src/pages/CategoriesPage.tsx",
+          "operation": "create",
+          "description": "Create categories overview page showing CategoryGrid component full-screen. This page is accessed via bottom navigation 'Categories' tab."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add routes for CategoryPage at '/category/:categoryId' and CategoriesPage at '/categories' using @tanstack/react-router."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Create contact and store info page",
+      "acceptanceCriteria": [
+        "Store banner image displayed prominently at top",
+        "Map shows store location at specified address",
+        "Rating displays as '4.4★ (89 reviews)'",
+        "Call button initiates phone call to 074060 66669",
+        "WhatsApp button opens WhatsApp chat to same number",
+        "Get Directions button opens maps application",
+        "All three sample reviews are displayed verbatim",
+        "Address and working hours are clearly visible"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/StoreInfoPage.tsx",
+          "operation": "create",
+          "description": "Create store info page displaying: store banner image (frontend/public/assets/generated/store-banner.dim_1200x400.png), embedded map (use iframe with Google Maps for address '2W2Q+727, Nehru Extension, Malur, Karnataka 563130'), rating '4.4★ (89 reviews)', action buttons (Call Now: tel:07406066669, WhatsApp: https://wa.me/917406066669, Get Directions: opens maps), address and hours ('Open · Closes 8 pm'), and 3 review cards: 'Good price good service excellent products Good sales executives.', 'Good products all finserv available.', 'Good place to shopping.'. Use yellow accent for buttons."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for StoreInfoPage at '/store-info' and add link in NavigationDrawer to this page."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Create shopping cart page with item management",
+      "acceptanceCriteria": [
+        "All cart items displayed with full details",
+        "Quantity can be increased or decreased per item",
+        "Remove button deletes item from cart",
+        "Cart total updates automatically when quantities change",
+        "'Proceed to Checkout' navigates to checkout flow"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CartPage.tsx",
+          "operation": "create",
+          "description": "Create cart page displaying all cart items from backend getCart(). Each item shows product image (fetch from getProduct), name, price, quantity controls (+/- buttons calling updateCartItem), remove button (calls removeFromCart). Display cart total from calculateCartTotal(). Include 'Proceed to Checkout' button navigating to checkout page. Show empty cart state when no items. Use yellow accent for checkout button."
+        },
+        {
+          "path": "frontend/src/hooks/useCart.ts",
+          "operation": "create",
+          "description": "Create query hook that calls actor.getCart(). Return cart items array, total (from calculateCartTotal), and loading state. Query key: ['cart']."
+        },
+        {
+          "path": "frontend/src/hooks/useUpdateCartItem.ts",
+          "operation": "create",
+          "description": "Create mutation hook for updating cart item quantity. Call actor.updateCartItem(productId, quantity) and invalidate cart queries on success."
+        },
+        {
+          "path": "frontend/src/hooks/useRemoveFromCart.ts",
+          "operation": "create",
+          "description": "Create mutation hook for removing item from cart. Call actor.removeFromCart(productId) and invalidate cart queries on success."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for CartPage at '/cart'."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Create checkout page with payment integration",
+      "acceptanceCriteria": [
+        "Form collects required customer information",
+        "Order summary displays all cart items with prices",
+        "Stripe payment form is integrated and functional",
+        "Successful payment creates order in backend",
+        "Cart is cleared after successful order placement",
+        "User receives order confirmation"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "create",
+          "description": "Create checkout page with customer info form (name, phone, address fields) and order summary showing cart items and total. Include 'Pay with Stripe' button that creates order via createOrder() then initiates Stripe checkout session. Use Stripe component for payment according to component usage instructions. Form validation required before proceeding."
+        },
+        {
+          "path": "frontend/src/components/StripePaymentSetup.tsx",
+          "operation": "create",
+          "description": "Use the Stripe component to support payment integration. Create Stripe configuration setup component that checks isStripeConfigured() and if false, shows admin panel to configure Stripe via setStripeConfiguration(). Include fields for secret key and allowed countries array. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useCreateOrder.ts",
+          "operation": "create",
+          "description": "Create mutation hook that calls actor.createOrder(customerName, customerPhone, customerAddress). Return created order and invalidate cart/orders queries on success."
+        },
+        {
+          "path": "frontend/src/hooks/useCreateCheckoutSession.ts",
+          "operation": "create",
+          "description": "Use the Stripe component to support checkout session creation. Create mutation hook that calls actor.createCheckoutSession(items, successUrl, cancelUrl). Parse JSON response to extract session with url property. Verify session.url exists before redirecting. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/PaymentSuccessPage.tsx",
+          "operation": "create",
+          "description": "Use the Stripe component to support payment success handling. Create payment success page displaying order confirmation with order details. Extract session ID from URL query params, verify payment status via getStripeSessionStatus(). Clear cart and show success message. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/PaymentFailurePage.tsx",
+          "operation": "create",
+          "description": "Use the Stripe component to support payment failure handling. Create payment failure page showing error message and 'Return to Cart' button. Explain that payment was not completed. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add routes for CheckoutPage at '/checkout', PaymentSuccessPage at '/payment-success', and PaymentFailurePage at '/payment-failure'."
+        }
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "summary": "Create admin panel for product and order management",
+      "acceptanceCriteria": [
+        "Admin access restricted to authenticated Internet Identity users",
+        "Product management allows full CRUD operations",
+        "Image upload works for product photos",
+        "Order list shows all orders with current status",
+        "Order status can be updated through dropdown or buttons",
+        "Inventory quantities can be edited for each product",
+        "Dashboard provides overview of key metrics"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminDashboard.tsx",
+          "operation": "create",
+          "description": "Use the authorization component to support admin-only access. Create admin dashboard page checking isCallerAdmin() from backend. Show overview metrics (total products, total orders, pending orders). Include navigation to product management and order management sections. Restrict access to authenticated users with admin role. Display Stripe configuration setup if not configured. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/AdminProductsPage.tsx",
+          "operation": "create",
+          "description": "Use the authorization component to support admin-only access. Use the blob-storage component to support product image uploads. Create admin products page with product list table and 'Add Product' button. Each row shows product details with edit/delete actions. Edit opens product form modal. Form includes fields: name, category (dropdown), description, specifications, price, inventory quantity, EMI available (checkbox), image upload (using ExternalBlob.fromBytes). Call addProduct() for new, updateProduct() for edits, deleteProduct() for removal. Verify both component usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/AdminOrdersPage.tsx",
+          "operation": "create",
+          "description": "Use the authorization component to support admin-only access. Create admin orders page displaying all orders from getAllOrders(). Show table with order ID, customer name, total, status, date. Include status filter dropdown. Each row has 'Update Status' action opening modal with status dropdown (pending, confirmed, processing, shipped, delivered). Call updateOrderStatus() on save. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ProductForm.tsx",
+          "operation": "create",
+          "description": "Use the blob-storage component to support product image uploads. Create reusable product form component with all product fields. Include image upload input that converts file to Uint8Array and creates ExternalBlob.fromBytes(). Show upload progress using withUploadProgress(). Form validates all required fields before submission. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useProducts.ts",
+          "operation": "create",
+          "description": "Create query hook that calls actor.getAllProducts(). Return products array and loading state. Query key: ['products']."
+        },
+        {
+          "path": "frontend/src/hooks/useAddProduct.ts",
+          "operation": "create",
+          "description": "Use the blob-storage component to support product creation with images. Create mutation hook that calls actor.addProduct(product). Invalidate products queries on success. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useUpdateProduct.ts",
+          "operation": "create",
+          "description": "Use the blob-storage component to support product updates with images. Create mutation hook that calls actor.updateProduct(product). Invalidate products queries on success. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useDeleteProduct.ts",
+          "operation": "create",
+          "description": "Create mutation hook that calls actor.deleteProduct(productId). Invalidate products queries on success."
+        },
+        {
+          "path": "frontend/src/hooks/useAllOrders.ts",
+          "operation": "create",
+          "description": "Create query hook that calls actor.getAllOrders(). Return orders array and loading state. Query key: ['allOrders']."
+        },
+        {
+          "path": "frontend/src/hooks/useUpdateOrderStatus.ts",
+          "operation": "create",
+          "description": "Create mutation hook that calls actor.updateOrderStatus(orderId, status). Invalidate orders queries on success."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add routes for AdminDashboard at '/admin', AdminProductsPage at '/admin/products', and AdminOrdersPage at '/admin/orders'. Add admin navigation link in NavigationDrawer (visible only to admins)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "summary": "Create user account page with order history",
+      "acceptanceCriteria": [
+        "User must authenticate with Internet Identity to access",
+        "Order history displays all past orders for logged-in user",
+        "Each order shows full details and current status",
+        "Orders are sorted by date (most recent first)",
+        "User can view detailed order information by clicking order"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AccountPage.tsx",
+          "operation": "create",
+          "description": "Use the authorization component to support user authentication and profile management. Create account page requiring authentication via Internet Identity. Show user profile section with name from getCallerUserProfile(). Display order history from getUserOrders() sorted by timestamp descending. Each order card shows order ID, date, status, total, and item count. Card click navigates to order detail view. Show login prompt if not authenticated. Include logout button. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/OrderDetailPage.tsx",
+          "operation": "create",
+          "description": "Create order detail page displaying full order information from getOrder(orderId). Show customer info, order items with images and prices, status timeline, total amount, and payment status. Include back navigation to account page."
+        },
+        {
+          "path": "frontend/src/components/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Use the authorization component to support user profile setup. Create profile setup modal that appears on first login when getCallerUserProfile() returns null. Ask user for their name and save via saveCallerUserProfile(). Modal cannot be dismissed until profile is created. Follow component usage instructions to prevent modal flash on load. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useUserOrders.ts",
+          "operation": "create",
+          "description": "Create query hook that calls actor.getUserOrders(). Return user's orders array sorted by timestamp descending. Query key: ['userOrders']. Enabled only when user is authenticated."
+        },
+        {
+          "path": "frontend/src/hooks/useOrder.ts",
+          "operation": "create",
+          "description": "Create query hook that calls actor.getOrder(orderId). Accept orderId parameter and return single order. Query key: ['order', orderId]."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add routes for AccountPage at '/account' and OrderDetailPage at '/order/:orderId'. Wire ProfileSetupModal into App.tsx to show after successful login when user has no profile."
+        }
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "summary": "Implement mobile-first responsive design system",
+      "acceptanceCriteria": [
+        "Layout adapts smoothly from mobile (320px) to desktop (1440px+)",
+        "Yellow accent color used consistently for CTAs and highlights",
+        "White background with appropriate spacing and padding",
+        "All interactive elements have minimum 44x44px touch targets",
+        "Typography is legible at all screen sizes",
+        "Cards have rounded corners and subtle shadows as specified"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles to use white background, yellow accent color (#FCD34D or similar), and dark gray text (#374151). Define consistent spacing scale, rounded corner utilities, and card shadow classes. Ensure base font size and line height provide good readability. Add yellow accent as CSS custom property."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Configure Tailwind theme with yellow accent color in extend.colors. Set up responsive breakpoints for mobile-first design (sm: 640px, md: 768px, lg: 1024px, xl: 1280px). Configure minimum touch target sizes (min-h-11, min-w-11 for 44px). Add rounded corner presets and shadow utilities for cards."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create responsive layout wrapper component that provides consistent page structure with proper padding and max-width constraints. Handles mobile (full width with side padding), tablet (medium max-width), and desktop (large max-width) layouts. Includes slots for TopBar, main content, and BottomNav."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all route components in Layout component to ensure consistent responsive behavior across all pages."
+        }
+      ]
+    }
+  ]
+}

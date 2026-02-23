@@ -1,0 +1,340 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-home-page-with-top-bar-containing-hamburger-menu-icon-left-srm-electronics-logo-text-center-and-cart-icon-with-item-count-badge-right",
+      "featureTitle": "Create home page with top bar containing hamburger menu icon (left), 'SRM Electronics' logo/text (center), and cart icon with item count badge (right)",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/NavigationDrawer.tsx",
+        "frontend/src/components/TopBar.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "http-outcalls@3.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-full-width-search-bar-below-top-bar-with-placeholder-text-search-for-electronics-brands-offers-rounded-corners-and-subtle-shadow",
+      "featureTitle": "Add full-width search bar below top bar with placeholder text 'Search for electronics, brands, offers…', rounded corners, and subtle shadow",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/SearchBar.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "http-outcalls@3.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-banner-slider-component-below-search-bar-with-3-4-banners-best-tv-deals-smartphones-accessories-finance-options-finserv-available-today-s-offers-with-dots-indicator-for-navigation",
+      "featureTitle": "Create banner slider component below search bar with 3-4 banners: 'Best TV Deals', 'Smartphones & Accessories', 'Finance options (Finserv) available', 'Today's Offers', with dots indicator for navigation",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/BannerSlider.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "http-outcalls@3.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-electronics-categories-section-with-2-column-grid-of-rounded-rectangle-cards-displaying-category-image-and-label-for-led-tvs-refrigerators-washing-machines-mobile-phones-laptops-tablets-kitchen-appliances-audio-home-theater-fans-coolers-inverters-batteries-accessories-cables",
+      "featureTitle": "Create 'Electronics Categories' section with 2-column grid of rounded rectangle cards displaying category image and label for: LED TVs, Refrigerators, Washing Machines, Mobile Phones, Laptops & Tablets, Kitchen Appliances, Audio & Home Theater, Fans & Coolers, Inverters & Batteries, Accessories & Cables",
+      "files": [
+        "frontend/src/components/CategoryGrid.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "http-outcalls@3.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-deals-combos-section-with-horizontal-scroll-list-of-product-cards-showing-product-image-name-price-and-add-button-for-items-like-32-led-tv-1-5-ton-ac-mixer-grinder-combo",
+      "featureTitle": "Create 'Deals & Combos' section with horizontal scroll list of product cards showing product image, name, price, and 'Add' button for items like 32\" LED TV, 1.5 Ton AC, Mixer Grinder combo",
+      "files": [
+        "frontend/src/components/DealsSection.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "http-outcalls@3.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-why-shop-at-srm-section-with-3-4-icon-and-text-highlights-good-price-good-service-excellent-products-all-finserv-options-available-friendly-sales-executives",
+      "featureTitle": "Create 'Why Shop at SRM?' section with 3-4 icon and text highlights: 'Good price, good service', 'Excellent products', 'All Finserv options available', 'Friendly sales executives'",
+      "files": [
+        "frontend/src/components/BenefitsSection.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "http-outcalls@3.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-fixed-bottom-navigation-bar-with-icons-and-labels-for-home-categories-offers-cart-account-orders",
+      "featureTitle": "Create fixed bottom navigation bar with icons and labels for: Home, Categories, Offers, Cart, Account/Orders",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/BottomNav.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "http-outcalls@3.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-category-product-list-page-with-grid-of-product-cards-showing-image-name-key-specs-size-wattage-storage-price-emi-finserv-badge-if-applicable-and-add-to-cart-button-with-filter-and-sort-buttons-price-brand-popular-at-the-top",
+      "featureTitle": "Create category product list page with grid of product cards showing image, name, key specs (size, wattage, storage), price, EMI/Finserv badge if applicable, and 'Add to Cart' button, with filter and sort buttons (Price, Brand, Popular) at the top",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/CategoriesPage.tsx",
+        "frontend/src/pages/CategoryPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "http-outcalls@3.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-contact-and-store-info-page-displaying-store-photo-banner-map-rating-4-4-89-reviews-buttons-for-call-now-074060-66669-whatsapp-get-directions-address-2w2q-727-nehru-extension-malur-karnataka-563130-working-hours-open-closes-8-pm-and-sample-reviews-good-price-good-service-excellent-products-good-sales-executives-good-products-all-finserv-available-good-place-to-shopping",
+      "featureTitle": "Create contact and store info page displaying store photo banner, map, rating '4.4 (89 reviews)', buttons for 'Call Now' (074060 66669), 'WhatsApp', 'Get Directions', address '2W2Q+727, Nehru Extension, Malur, Karnataka 563130', working hours 'Open · Closes 8 pm', and sample reviews: 'Good price good service excellent products Good sales executives.', 'Good products all finserv available.', 'Good place to shopping.'",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/StoreInfoPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "http-outcalls@3.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-shopping-cart-page-showing-all-cart-items-with-product-image-name-price-quantity-controls-remove-button-cart-total-and-proceed-to-checkout-button",
+      "featureTitle": "Create shopping cart page showing all cart items with product image, name, price, quantity controls (+/-), remove button, cart total, and 'Proceed to Checkout' button",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/CartPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "http-outcalls@3.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-checkout-page-with-customer-information-form-name-phone-delivery-address-order-summary-showing-items-and-total-and-stripe-payment-integration-for-completing-purchase",
+      "featureTitle": "Create checkout page with customer information form (name, phone, delivery address), order summary showing items and total, and Stripe payment integration for completing purchase",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/StripePaymentSetup.tsx",
+        "frontend/src/pages/CheckoutPage.tsx",
+        "frontend/src/pages/PaymentFailurePage.tsx",
+        "frontend/src/pages/PaymentSuccessPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "http-outcalls@3.0.0"
+      ],
+      "testIds": [
+        "REQ-16"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-admin-panel-with-authentication-requiring-internet-identity-displaying-dashboard-with-sections-to-add-new-product-with-image-upload-specs-price-category-inventory-view-and-edit-existing-products-view-all-orders-with-filtering-by-status-update-order-status-and-manage-inventory-quantities",
+      "featureTitle": "Create admin panel with authentication requiring Internet Identity, displaying dashboard with sections to: add new product (with image upload, specs, price, category, inventory), view and edit existing products, view all orders with filtering by status, update order status, and manage inventory quantities",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ProductForm.tsx",
+        "frontend/src/pages/AdminDashboard.tsx",
+        "frontend/src/pages/AdminOrdersPage.tsx",
+        "frontend/src/pages/AdminProductsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "http-outcalls@3.0.0"
+      ],
+      "testIds": [
+        "REQ-17"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-user-account-page-showing-order-history-with-order-details-items-total-status-date-delivery-tracking-information-and-account-settings",
+      "featureTitle": "Create user account page showing order history with order details (items, total, status, date), delivery tracking information, and account settings",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "frontend/src/pages/AccountPage.tsx",
+        "frontend/src/pages/OrderDetailPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "http-outcalls@3.0.0"
+      ],
+      "testIds": [
+        "REQ-18"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-mobile-first-responsive-design-with-clean-white-background-yellow-accent-color-for-buttons-and-highlights-dark-gray-text-rounded-cards-with-subtle-shadows-large-tap-targets-and-readable-fonts-that-work-across-mobile-tablet-and-desktop-viewports",
+      "featureTitle": "Implement mobile-first responsive design with clean white background, yellow accent color for buttons and highlights, dark gray text, rounded cards with subtle shadows, large tap targets, and readable fonts that work across mobile, tablet, and desktop viewports",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "http-outcalls@3.0.0"
+      ],
+      "testIds": [
+        "REQ-19"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

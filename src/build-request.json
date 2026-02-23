@@ -1,0 +1,440 @@
+{
+  "kind": "build_request",
+  "title": "Build SRM Electronics and Enterprises ecommerce website",
+  "projectName": "SRM Electronics",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create backend data model for products with fields: id, name, category (LED TVs, Refrigerators, Washing Machines, Mobile Phones, Laptops & Tablets, Kitchen Appliances, Audio & Home Theater, Fans & Coolers, Inverters & Batteries, Accessories & Cables), description, specifications (size, wattage, storage, etc.), price (fixed), image URL, inventory quantity, and Finserv/EMI badge availability",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "Electric type item",
+          "We can fix the price of the product",
+          "LED TVs, Refrigerators, Washing Machines, Mobile Phones, Laptops & Tablets, Kitchen Appliances, Audio & Home Theater, Fans & Coolers, Inverters & Batteries, Accessories & Cables"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Product model includes all required fields with appropriate data types",
+        "Category field supports all 10 electronics categories",
+        "Price field stores fixed pricing as decimal value",
+        "Specifications stored as flexible text or structured data"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement backend CRUD operations for products: add new product, update product details (name, category, description, specs, price, image, inventory, EMI badge), delete product, retrieve all products, retrieve products by category, and search products by name/brand",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "add/edit/delete products with images and specs",
+          "Search for electronics, brands, offers"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All CRUD operations are implemented and callable from frontend",
+        "Category filtering returns products matching the specified category",
+        "Search functionality matches product names and brand keywords",
+        "Inventory quantities can be updated independently"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Create backend data model for orders with fields: id, user principal, items array (product id, name, quantity, price), total amount, order status (pending, confirmed, processing, shipped, delivered), timestamp, customer contact info (name, phone, address), and payment status",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "view and manage orders"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Order model captures all order details including line items",
+        "Order status supports full lifecycle tracking",
+        "Customer contact information stored with each order",
+        "Payment status tracked separately from order status"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement backend operations for orders: create order from cart, retrieve user's order history, retrieve all orders (admin), update order status, and filter orders by status",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "view and manage orders",
+          "update order status"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Orders can be created with multiple line items from shopping cart",
+        "Users can view their own order history",
+        "Admin can view all orders across all users",
+        "Order status can be updated through admin interface"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Create backend data model for shopping cart with fields: user principal, items array (product id, name, price, quantity), and methods to add item, remove item, update quantity, clear cart, and calculate total",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "Shopping cart and checkout"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Cart persists items per user principal",
+        "Quantity can be incremented/decremented for existing items",
+        "Cart total calculated from current item prices and quantities",
+        "Cart can be cleared after order placement"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Create home page with top bar containing hamburger menu icon (left), 'SRM Electronics' logo/text (center), and cart icon with item count badge (right)",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "Top bar - Left: Hamburger menu icon. Center: Website URL / logo text 'SRM Electronics'. Right: Cart icon with item count badge."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Top bar is fixed at the top with proper spacing",
+        "Cart badge shows current number of items in cart",
+        "Logo/text is centered and clearly visible",
+        "Hamburger menu icon triggers navigation drawer"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Add full-width search bar below top bar with placeholder text 'Search for electronics, brands, offers…', rounded corners, and subtle shadow",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "Search bar (full width) - Placeholder: 'Search for electronics, brands, offers…' - Rounded corners, subtle shadow."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Search bar spans full width with appropriate padding",
+        "Rounded corners and shadow match design specifications",
+        "Search queries filter products in real-time or on submit",
+        "Placeholder text matches exactly as specified"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Create banner slider component below search bar with 3-4 banners: 'Best TV Deals', 'Smartphones & Accessories', 'Finance options (Finserv) available', 'Today's Offers', with dots indicator for navigation",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "Small banner slider - Dots indicator like in the screenshot. - Use 3–4 banners: 'Best TV Deals', 'Smartphones & Accessories', 'Finance options (Finserv) available', 'Today's Offers'."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Banner slides automatically with smooth transitions",
+        "Dot indicators show current slide and allow manual navigation",
+        "All four banner messages are displayed in rotation",
+        "Banners are touch-swipeable on mobile"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Create 'Electronics Categories' section with 2-column grid of rounded rectangle cards displaying category image and label for: LED TVs, Refrigerators, Washing Machines, Mobile Phones, Laptops & Tablets, Kitchen Appliances, Audio & Home Theater, Fans & Coolers, Inverters & Batteries, Accessories & Cables",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "Category section: 'Electronics Categories' Show 2 columns of rounded rectangle cards, very similar to the fruit/vegetable tiles in the image, but for electronics. Each card has an image and label."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Categories displayed in 2-column grid layout",
+        "Each card has rounded corners matching reference design",
+        "Each category shows appropriate image and label",
+        "Cards are tappable and navigate to category product list",
+        "All 10 categories are displayed"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Create 'Deals & Combos' section with horizontal scroll list of product cards showing product image, name, price, and 'Add' button for items like 32\" LED TV, 1.5 Ton AC, Mixer Grinder combo",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "'Deals & Combos' section - Horizontal scroll list of product cards: product image, name, price, 'Add' button. - Example items: 32\" LED TV, 1.5 Ton AC, Mixer Grinder combo, etc."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Product cards scroll horizontally with smooth touch interaction",
+        "Each card displays product image, name, and fixed price",
+        "'Add' button adds item to cart with quantity 1",
+        "Section shows featured deals and combo offers"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Create 'Why Shop at SRM?' section with 3-4 icon and text highlights: 'Good price, good service', 'Excellent products', 'All Finserv options available', 'Friendly sales executives'",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "'Why Shop at SRM?' section - 3–4 icon + text points: - Good price, good service - Excellent products - All Finserv options available - Friendly sales executives"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Section displays all four benefit points with icons",
+        "Icons are visually distinct and relevant to each benefit",
+        "Text is readable and matches exact wording provided",
+        "Layout is clean and evenly spaced"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Create fixed bottom navigation bar with icons and labels for: Home, Categories, Offers, Cart, Account/Orders",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "Bottom Navigation (like the screenshot) Create a fixed bottom nav bar with icons and labels: - Home - Categories - Offers - Cart - Account / Orders"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Navigation bar is fixed at bottom of viewport",
+        "All five navigation items are present with icons and labels",
+        "Active tab is visually highlighted",
+        "Navigation switches between different views/pages",
+        "Cart icon shows badge with item count"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Create category product list page with grid of product cards showing image, name, key specs (size, wattage, storage), price, EMI/Finserv badge if applicable, and 'Add to Cart' button, with filter and sort buttons (Price, Brand, Popular) at the top",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "Product Page Layout When a category is opened: - Grid of product cards with image, name, key specs (size, wattage, storage, etc.), price, EMI/Finserv badge, and 'Add to Cart' button. - Filter and sort buttons at the top (Price, Brand, Popular)."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Products displayed in responsive grid layout",
+        "Each card shows all required product information",
+        "EMI/Finserv badge appears only on eligible products",
+        "Filter and sort controls update product display",
+        "'Add to Cart' button adds item with quantity 1",
+        "Clicking product card opens detailed product view"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Create contact and store info page displaying store photo banner, map, rating '4.4 (89 reviews)', buttons for 'Call Now' (074060 66669), 'WhatsApp', 'Get Directions', address '2W2Q+727, Nehru Extension, Malur, Karnataka 563130', working hours 'Open · Closes 8 pm', and sample reviews: 'Good price good service excellent products Good sales executives.', 'Good products all finserv available.', 'Good place to shopping.'",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "Contact & Store Info Page - Show store photo banner, map, rating: '4.4 (89 reviews)'. - Buttons: Call Now, WhatsApp, Get Directions. - Display sample reviews"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Store banner image displayed prominently at top",
+        "Map shows store location at specified address",
+        "Rating displays as '4.4★ (89 reviews)'",
+        "Call button initiates phone call to 074060 66669",
+        "WhatsApp button opens WhatsApp chat to same number",
+        "Get Directions button opens maps application",
+        "All three sample reviews are displayed verbatim",
+        "Address and working hours are clearly visible"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Create shopping cart page showing all cart items with product image, name, price, quantity controls (+/-), remove button, cart total, and 'Proceed to Checkout' button",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "Shopping cart and checkout"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All cart items displayed with full details",
+        "Quantity can be increased or decreased per item",
+        "Remove button deletes item from cart",
+        "Cart total updates automatically when quantities change",
+        "'Proceed to Checkout' navigates to checkout flow"
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Create checkout page with customer information form (name, phone, delivery address), order summary showing items and total, and Stripe payment integration for completing purchase",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "checkout with Stripe payment integration"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Form collects required customer information",
+        "Order summary displays all cart items with prices",
+        "Stripe payment form is integrated and functional",
+        "Successful payment creates order in backend",
+        "Cart is cleared after successful order placement",
+        "User receives order confirmation"
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "text": "Create admin panel with authentication requiring Internet Identity, displaying dashboard with sections to: add new product (with image upload, specs, price, category, inventory), view and edit existing products, view all orders with filtering by status, update order status, and manage inventory quantities",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "Admin panel to manage products, orders, and inventory",
+          "add/edit/delete products with images and specs",
+          "view orders",
+          "update order status",
+          "manage inventory quantities"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin access restricted to authenticated Internet Identity users",
+        "Product management allows full CRUD operations",
+        "Image upload works for product photos",
+        "Order list shows all orders with current status",
+        "Order status can be updated through dropdown or buttons",
+        "Inventory quantities can be edited for each product",
+        "Dashboard provides overview of key metrics"
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "text": "Create user account page showing order history with order details (items, total, status, date), delivery tracking information, and account settings",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "Account / Orders",
+          "user accounts"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User must authenticate with Internet Identity to access",
+        "Order history displays all past orders for logged-in user",
+        "Each order shows full details and current status",
+        "Orders are sorted by date (most recent first)",
+        "User can view detailed order information by clicking order"
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "text": "Implement mobile-first responsive design with clean white background, yellow accent color for buttons and highlights, dark gray text, rounded cards with subtle shadows, large tap targets, and readable fonts that work across mobile, tablet, and desktop viewports",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "Mobile-first responsive design with clean white background, yellow accents",
+          "Style: Clean, minimal, friendly, with lots of white space and rounded cards. Use yellow as an accent color and dark gray for text.",
+          "Fully responsive (mobile-first, then tablet and desktop).",
+          "Fast loading, large tap targets, readable fonts."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Layout adapts smoothly from mobile (320px) to desktop (1440px+)",
+        "Yellow accent color used consistently for CTAs and highlights",
+        "White background with appropriate spacing and padding",
+        "All interactive elements have minimum 44x44px touch targets",
+        "Typography is legible at all screen sizes",
+        "Cards have rounded corners and subtle shadows as specified"
+      ]
+    }
+  ],
+  "constraints": [
+    "Use exact store details: SRM Electronics and Enterprises, address 2W2Q+727, Nehru Extension, Malur, Karnataka 563130, phone 074060 66669, rating 4.4 (89 reviews), hours Open · Closes 8 pm",
+    "Product prices must be fixed (not dynamic or negotiable)",
+    "Use Internet Identity for user and admin authentication (no other auth providers)",
+    "Use Stripe for payment processing (no other payment gateways)",
+    "Category list must include exactly these 10 categories: LED TVs, Refrigerators, Washing Machines, Mobile Phones, Laptops & Tablets, Kitchen Appliances, Audio & Home Theater, Fans & Coolers, Inverters & Batteries, Accessories & Cables",
+    "Bottom navigation must have exactly 5 items: Home, Categories, Offers, Cart, Account/Orders",
+    "Design must use yellow as accent color and dark gray for text on clean white background"
+  ],
+  "nonGoals": [
+    "Customer reviews and ratings system (only display fixed sample reviews)",
+    "Product comparison features",
+    "Wishlist or favorites functionality",
+    "Multi-language support beyond English (optional Kannada toggle mentioned but not required)",
+    "Real-time chat or customer support integration",
+    "Social media integration or sharing features",
+    "Email notifications for orders",
+    "SMS notifications",
+    "Advanced analytics or reporting beyond basic dashboard",
+    "Loyalty programs or discount codes",
+    "Product recommendations engine"
+  ],
+  "imageRequirements": {
+    "required": [
+      "SRM Electronics store front banner photo showing storefront with signage (store-banner.dim_1200x400.png)",
+      "Category tile image: LED TV display showing modern flat screen television (category-led-tv.dim_300x300.png)",
+      "Category tile image: Refrigerator showing modern double-door fridge (category-refrigerator.dim_300x300.png)",
+      "Category tile image: Washing machine showing front-load washer (category-washing-machine.dim_300x300.png)",
+      "Category tile image: Mobile phone showing modern smartphone (category-mobile.dim_300x300.png)",
+      "Category tile image: Laptop showing open laptop computer (category-laptop.dim_300x300.png)",
+      "Category tile image: Kitchen appliances showing mixer grinder or microwave (category-kitchen.dim_300x300.png)",
+      "Category tile image: Audio system showing home theater or speakers (category-audio.dim_300x300.png)",
+      "Category tile image: Electric fan showing ceiling or table fan (category-fan.dim_300x300.png)",
+      "Category tile image: Inverter and battery showing power backup unit (category-inverter.dim_300x300.png)",
+      "Category tile image: Electronics accessories showing cables and chargers (category-accessories.dim_300x300.png)",
+      "Banner slide image: Best TV Deals promotional banner with television and pricing (banner-tv-deals.dim_800x300.png)",
+      "Banner slide image: Smartphones & Accessories promotional banner with mobile devices (banner-smartphones.dim_800x300.png)",
+      "Banner slide image: Finance options Finserv available promotional banner (banner-finserv.dim_800x300.png)",
+      "Banner slide image: Today's Offers promotional banner with special deals (banner-offers.dim_800x300.png)"
+    ],
+    "edits": []
+  }
+}
